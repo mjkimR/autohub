@@ -1,5 +1,6 @@
 """Compatibility checks reject independent Python pin drift without Git or network."""
 
+import re
 import runpy
 import shutil
 from pathlib import Path
@@ -82,5 +83,34 @@ def test_override_cannot_pin_a_different_toolchain(project):
     revision, _ = check(project)
     path = project / "pyproject.toml"
     path.write_text(path.read_text().replace(f"devkit@{revision}#", f"devkit@{'f' * 40}#", 1))
+    with pytest.raises(PinsError):
+        check(project)
+
+
+def move_to_layout(project, packages):
+    """Rewrite each package's subdirectory in every source, override and lock URL form."""
+    old, new = checker["LAYOUTS"]
+    for name in ("pyproject.toml", "uv.lock"):
+        path = project / name
+        text = path.read_text()
+        for package in packages:
+            for before, after in (
+                (old[package], new[package]),
+                (old[package].replace("/", "%2F"), new[package].replace("/", "%2F")),
+            ):
+                text = re.sub(rf'(subdirectory\s*=\s*"?){re.escape(before)}(?=[&#"\s])', rf"\g<1>{after}", text)
+        path.write_text(text)
+
+
+def test_pins_after_the_workspace_layout_move_are_accepted(project):
+    move_to_layout(project, checker["LAYOUTS"][1])
+    assert "subdirectory=libs%2Fdevkit-core&" in (project / "uv.lock").read_text()
+    revision, version = check(project)
+    assert len(revision) == 40 and version
+
+
+@pytest.mark.parametrize("moved", ["devkit-agt", "devkit-core"])
+def test_pins_cannot_mix_workspace_layouts(project, moved):
+    move_to_layout(project, [moved])
     with pytest.raises(PinsError):
         check(project)

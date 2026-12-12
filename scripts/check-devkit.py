@@ -10,14 +10,28 @@ from urllib.parse import parse_qs, urlsplit
 from devkit.advisory import Actor, AdvisoryError, ExitCode, Retry
 
 REPOSITORY = "https://github.com/mjkimR/devkit"
-SUBDIRECTORIES = {
-    "devkit-agt": "packages/devkit",
-    **{
-        f"devkit-{name}": f"packages/devkit-{name}"
-        for name in ("advisory", "catalog", "cli", "core", "dist", "docs", "spec")
+# One devkit commit has one workspace layout: release 0.2.0 moved packages out of `packages/`
+# (devkit INSTALL_GUIDE "0.2.0 path migration"). A pin must use a single layout throughout.
+LAYOUTS = (
+    {
+        "devkit-agt": "packages/devkit",
+        **{
+            f"devkit-{name}": f"packages/devkit-{name}"
+            for name in ("advisory", "catalog", "cli", "core", "dist", "docs", "spec")
+        },
     },
-}
-DEVELOPMENT_PACKAGES = set(SUBDIRECTORIES)
+    {
+        "devkit-agt": "packages/devkit-agt",
+        "devkit-advisory": "libs/devkit-advisory",
+        "devkit-catalog": "bundles/devkit-catalog",
+        "devkit-cli": "libs/devkit-cli",
+        "devkit-core": "libs/devkit-core",
+        "devkit-dist": "packages/devkit-dist",
+        "devkit-docs": "packages/devkit-docs",
+        "devkit-spec": "packages/devkit-spec",
+    },
+)
+DEVELOPMENT_PACKAGES = set(LAYOUTS[0])
 
 
 class DevkitPinsError(AdvisoryError):
@@ -49,13 +63,18 @@ def check(root: Path) -> tuple[str, str]:
     require(bool(re.fullmatch(r"[0-9a-f]{40}", revision)), "Pin devkit to a full Git commit", root / "pyproject.toml")
     path = root / "pyproject.toml"
     uv = manifest["tool"]["uv"]
+    # Pin the layout from devkit-agt, whose subdirectory differs between layouts.
+    agt = uv["sources"].get("devkit-agt", {}).get("subdirectory")
+    layouts = [layout for layout in LAYOUTS if layout["devkit-agt"] == agt]
+    require(bool(layouts), "Pin devkit-agt to a known devkit workspace layout", path)
+    subdirectories = layouts[0]
     for name, source in uv["sources"].items():
         if name.startswith("devkit-"):
             require(
-                name in SUBDIRECTORIES
+                name in subdirectories
                 and source.get("git", "").removesuffix(".git") == REPOSITORY
                 and source.get("rev") == revision
-                and source.get("subdirectory") == SUBDIRECTORIES[name],
+                and source.get("subdirectory") == subdirectories[name],
                 f"Align {name} source with the reviewed devkit commit",
                 path,
             )
@@ -66,10 +85,10 @@ def check(root: Path) -> tuple[str, str]:
             repo, _, rev = parsed.path.rpartition("@")
             require(
                 bool(separator)
-                and name in SUBDIRECTORIES
+                and name in subdirectories
                 and f"{parsed.scheme}://{parsed.netloc}{repo}".removesuffix(".git") == REPOSITORY
                 and rev == revision
-                and parse_qs(parsed.fragment).get("subdirectory") == [SUBDIRECTORIES[name]],
+                and parse_qs(parsed.fragment).get("subdirectory") == [subdirectories[name]],
                 f"Align {name} override with the reviewed devkit commit",
                 path,
             )
@@ -84,7 +103,7 @@ def check(root: Path) -> tuple[str, str]:
             f"{parsed.scheme}://{parsed.netloc}{parsed.path}".removesuffix(".git") == REPOSITORY
             and parsed.fragment == revision
             and query.get("rev") == [revision]
-            and query.get("subdirectory") == [SUBDIRECTORIES[name]],
+            and query.get("subdirectory") == [subdirectories[name]],
             f"Align the resolved {name} Git source with the reviewed devkit commit",
             path,
         )

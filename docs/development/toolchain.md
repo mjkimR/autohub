@@ -74,6 +74,8 @@ toolchain update. There are no evaluator seed/build manifests to update.
 
 `just check-devkit` checks contributor source/override/lock consistency, release
 versions offline. The repository viewer is Hub-owned source and has no devkit artifact receipt.
+It accepts either devkit workspace layout, the pre-0.2.0 `packages/` paths or the 0.2.0
+`libs/`, `packages/` and `bundles/` paths, but every pinned subdirectory must use the same layout.
 A mismatch fails with `DEVKIT_PINS_INVALID`. Backend lint runs this check.
 
 1. Set the intended pushed refs explicitly in the manifests.
