@@ -12,16 +12,16 @@ members = [
     "scheduler-mgr",
 ]
 overrides = [
-    { name = "devkit-advisory", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-advisory&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" },
-    { name = "devkit-agt", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" },
-    { name = "devkit-dist", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-dist&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" },
+    { name = "devkit-advisory", git = "https://github.com/mjkimR/devkit?subdirectory=libs%2Fdevkit-advisory&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2" },
+    { name = "devkit-agt", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-agt&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2" },
+    { name = "devkit-dist", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-dist&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2" },
 ]
 
 [manifest.dependency-groups]
 dev = [
-    { name = "devkit-advisory", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-advisory&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" },
-    { name = "devkit-catalog", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-catalog&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" },
-    { name = "devkit-spec", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-spec&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" },
+    { name = "devkit-advisory", git = "https://github.com/mjkimR/devkit?subdirectory=libs%2Fdevkit-advisory&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2" },
+    { name = "devkit-catalog", git = "https://github.com/mjkimR/devkit?subdirectory=bundles%2Fdevkit-catalog&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2" },
+    { name = "devkit-spec", git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-spec&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2" },
     { name = "pyright", specifier = ">=1.1.409" },
 ]
 
@@ -94,7 +94,7 @@ wheels = [
 [[package]]
 name = "app-http-client"
 version = "0.1.0"
-source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fadapters%2Fapp-http-client&rev=2837f847231f442e6dcd9de7b89c962bc59866a0#2837f847231f442e6dcd9de7b89c962bc59866a0" }
+source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fadapters%2Fapp-http-client&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168#5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 dependencies = [
     { name = "dotenv" },
     { name = "httpx2" },
@@ -106,7 +106,7 @@ dependencies = [
 [[package]]
 name = "app-layer-base"
 version = "0.1.0"
-source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-layer-base&rev=2837f847231f442e6dcd9de7b89c962bc59866a0#2837f847231f442e6dcd9de7b89c962bc59866a0" }
+source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-layer-base&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168#5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 dependencies = [
     { name = "devkit-advisory" },
     { name = "dotenv" },
@@ -122,7 +122,7 @@ dependencies = [
 [[package]]
 name = "app-mcp"
 version = "0.1.0"
-source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Ftransports%2Fapp-mcp&rev=2837f847231f442e6dcd9de7b89c962bc59866a0#2837f847231f442e6dcd9de7b89c962bc59866a0" }
+source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Ftransports%2Fapp-mcp&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168#5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 dependencies = [
     { name = "devkit-advisory" },
     { name = "fastmcp" },
@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "app-prebuilt-auth"
 version = "0.1.0"
-source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fprebuilt%2Fapp-prebuilt-auth&rev=2837f847231f442e6dcd9de7b89c962bc59866a0#2837f847231f442e6dcd9de7b89c962bc59866a0" }
+source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fprebuilt%2Fapp-prebuilt-auth&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168#5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 dependencies = [
     { name = "app-http-client" },
     { name = "app-layer-base" },
@@ -148,7 +148,7 @@ dependencies = [
 [[package]]
 name = "app-testing-base"
 version = "0.1.0"
-source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-testing-base&rev=2837f847231f442e6dcd9de7b89c962bc59866a0#2837f847231f442e6dcd9de7b89c962bc59866a0" }
+source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-testing-base&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168#5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "app-layer-base" },
@@ -164,7 +164,7 @@ dependencies = [
 [[package]]
 name = "app-tools"
 version = "0.1.0"
-source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=tools%2Fapp-tools&rev=2837f847231f442e6dcd9de7b89c962bc59866a0#2837f847231f442e6dcd9de7b89c962bc59866a0" }
+source = { git = "https://github.com/mjkimR/app-common.git?subdirectory=tools%2Fapp-tools&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168#5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 dependencies = [
     { name = "click" },
     { name = "devkit-agt" },
@@ -675,13 +675,13 @@ wheels = [
 
 [[package]]
 name = "devkit-advisory"
-version = "0.1.6"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-advisory&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=libs%2Fdevkit-advisory&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 
 [[package]]
 name = "devkit-agt"
-version = "0.1.7"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-agt&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 dependencies = [
     { name = "click" },
     { name = "devkit-advisory" },
@@ -693,13 +693,16 @@ dependencies = [
 
 [[package]]
 name = "devkit-catalog"
-version = "0.1.6"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-catalog&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=bundles%2Fdevkit-catalog&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
+dependencies = [
+    { name = "devkit-essential" },
+]
 
 [[package]]
 name = "devkit-cli"
-version = "0.1.6"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-cli&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=libs%2Fdevkit-cli&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 dependencies = [
     { name = "click" },
     { name = "devkit-advisory" },
@@ -707,8 +710,8 @@ dependencies = [
 
 [[package]]
 name = "devkit-core"
-version = "0.1.6"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-core&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=libs%2Fdevkit-core&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 dependencies = [
     { name = "devkit-advisory" },
     { name = "pyyaml" },
@@ -716,8 +719,8 @@ dependencies = [
 
 [[package]]
 name = "devkit-dist"
-version = "0.1.6"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-dist&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-dist&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 dependencies = [
     { name = "click" },
     { name = "devkit-advisory" },
@@ -730,22 +733,32 @@ dependencies = [
 
 [[package]]
 name = "devkit-docs"
-version = "0.1.7"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-docs&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-docs&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 dependencies = [
     { name = "click" },
+    { name = "devkit-advisory" },
     { name = "devkit-agt" },
     { name = "devkit-core" },
+    { name = "devkit-dist" },
+    { name = "devkit-essential" },
 ]
 
 [[package]]
+name = "devkit-essential"
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=bundles%2Fdevkit-essential&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
+
+[[package]]
 name = "devkit-spec"
-version = "0.1.7"
-source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-spec&rev=86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+version = "0.2.0"
+source = { git = "https://github.com/mjkimR/devkit?subdirectory=packages%2Fdevkit-spec&rev=17d815e9802bff97506c66f22b3a27aeb8ff6aa2#17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 dependencies = [
     { name = "click" },
+    { name = "devkit-advisory" },
     { name = "devkit-agt" },
     { name = "devkit-core" },
+    { name = "devkit-dist" },
     { name = "devkit-docs" },
 ]
 
@@ -2225,10 +2238,10 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.18.3" },
-    { name = "app-http-client", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fadapters%2Fapp-http-client&rev=2837f847231f442e6dcd9de7b89c962bc59866a0" },
-    { name = "app-layer-base", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-layer-base&rev=2837f847231f442e6dcd9de7b89c962bc59866a0" },
-    { name = "app-mcp", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Ftransports%2Fapp-mcp&rev=2837f847231f442e6dcd9de7b89c962bc59866a0" },
-    { name = "app-prebuilt-auth", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fprebuilt%2Fapp-prebuilt-auth&rev=2837f847231f442e6dcd9de7b89c962bc59866a0" },
+    { name = "app-http-client", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fadapters%2Fapp-http-client&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168" },
+    { name = "app-layer-base", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-layer-base&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168" },
+    { name = "app-mcp", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Ftransports%2Fapp-mcp&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168" },
+    { name = "app-prebuilt-auth", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fprebuilt%2Fapp-prebuilt-auth&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168" },
     { name = "autohub-sdk", editable = "packages/sdk" },
     { name = "cachetools", specifier = ">=7.0.0" },
     { name = "croniter", specifier = ">=6.0.0" },
@@ -2252,8 +2265,8 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "aiosqlite" },
-    { name = "app-testing-base", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-testing-base&rev=2837f847231f442e6dcd9de7b89c962bc59866a0" },
-    { name = "app-tools", git = "https://github.com/mjkimR/app-common.git?subdirectory=tools%2Fapp-tools&rev=2837f847231f442e6dcd9de7b89c962bc59866a0" },
+    { name = "app-testing-base", git = "https://github.com/mjkimR/app-common.git?subdirectory=packages%2Fbase%2Fapp-testing-base&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168" },
+    { name = "app-tools", git = "https://github.com/mjkimR/app-common.git?subdirectory=tools%2Fapp-tools&rev=5b7f8879961a4168c6e7b963bf337e29fcf40168" },
     { name = "pytest", specifier = ">=9.0.2" },
     { name = "pytest-asyncio", specifier = ">=1.3.0" },
     { name = "pytest-mock", specifier = ">=3.14.0" },

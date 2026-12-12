@@ -57,7 +57,7 @@ native decision evidence is read-only; ordinary PR questions use their Run contr
    Source: [services.py](../../../modules/hub/app/features/project_management/repositories/services.py); schema/UTF-8 examples: [test_repository_services.py](../../../modules/hub/tests/unit/features/project_management/repositories/test_repository_services.py), `test_repo_blob_utf8_decode`.
 6. **Selected-branch roadmap**: WHEN opening a milestone member, the native
    viewer MUST read its direct proposal anchor from the selected branch for global
-   or package roadmap roots, including each root's `_archive`.
+   or package roadmap roots, including archived milestones.
    Check: [Roadmap.integration.test.ts](../../../modules/hub-ui/src/lib/features/project-management/repositories/Roadmap.integration.test.ts), `embedded progress opens selected-branch proposal members of %s`.
 7. **Recorded lineage**: WHEN retrieving related executions, Hub MUST limit results
    to the requested project and exact unit or recorded `handoff_from` lineage.
@@ -107,9 +107,12 @@ the default branch even when enumeration is incomplete.
 `SDD View` and permits `Git Browser`. The SDD viewer starts in Documents unless a file/unit address selects its exact document. Proposal anchors open in Proposals, spec files in Specs, and other addressed files in Files. Selecting
 `docs/proposals/PROP-<slug>/proposal.md` or a file under `specs/YYYY-MM/<unit>/`
 shows contextual unit actions and execution history; it does not submit an execution request.
-Milestone roots are `docs/roadmap/` and `docs/packages/<name>/roadmap/`, each with
-flat `_archive/`. Proposal anchors establish milestone membership; historical spec
-milestone fields do not.
+Milestone roots are `docs/roadmap/` and `docs/packages/<name>/roadmap/`.
+Devkit 0.2.0 stores archived milestones in `docs/_archive/roadmap/` and
+`docs/packages/<name>/_archive/roadmap/`. For older branches, the viewer also reads
+`docs/roadmap/_archive/` and `docs/packages/<name>/roadmap/_archive/`.
+Proposal anchors establish milestone membership. The viewer ignores historical
+spec milestone fields.
 
 ### Repository subject addresses
 

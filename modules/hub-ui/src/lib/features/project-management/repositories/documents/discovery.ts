@@ -8,8 +8,13 @@ import {
 	type RepositoryDocument
 } from './model';
 
+// devkit 0.2.0 archives at the docs root. Older branches keep archives inside roadmap.
+const isMilestoneDirectory = (path: string) =>
+	/^docs\/(?:packages\/[^/]+\/)?(?:roadmap(?:\/_archive)?|_archive\/roadmap)$/.test(path);
 export const isMilestonePath = (path: string) =>
-	safePath(path) && /^docs\/(?:packages\/[^/]+\/)?roadmap\/(?:_archive\/)?MS-[^/]+\.md$/.test(path);
+	safePath(path) &&
+	/\/MS-[^/]+\.md$/.test(path) &&
+	isMilestoneDirectory(path.slice(0, path.lastIndexOf('/')));
 export const isProposalPath = (path: string) =>
 	/^docs\/proposals\/PROP-[^/]+\/proposal\.md$/.test(path);
 /** A spec unit's anchor document, `specs/<YYYY-MM>/<unit>/spec.md`. */
@@ -63,9 +68,10 @@ export async function discoverDocuments(
 		if (section === 'roadmap' || section === 'milestones')
 			return (
 				(section === 'roadmap' && /^specs(?:\/\d{4}-\d{2}(?:\/[A-Za-z0-9_-]+)?)?$/.test(path)) ||
-				/^docs\/(?:roadmap(?:\/_archive)?|proposals(?:\/PROP-[^/]+)?|packages(?:\/[^/]+(?:\/roadmap(?:\/_archive)?)?)?)$/.test(
-					path
-				)
+				/^docs\/proposals(?:\/PROP-[^/]+)?$/.test(path) ||
+				/^docs\/packages(?:\/[^/]+)?$/.test(path) ||
+				/^docs\/(?:packages\/[^/]+\/)?_archive$/.test(path) ||
+				isMilestoneDirectory(path)
 			);
 		return section === 'specs' || includeProposalFiles || !path.startsWith('docs/proposals');
 	};

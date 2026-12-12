@@ -32,12 +32,12 @@ dependencies = [
 
 [tool.uv.sources]
 autohub-sdk = { workspace = true }
-app-mcp = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/transports/app-mcp", rev = "2837f847231f442e6dcd9de7b89c962bc59866a0" }
-app-prebuilt-auth = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/prebuilt/app-prebuilt-auth", rev = "2837f847231f442e6dcd9de7b89c962bc59866a0" }
-app-http-client = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/adapters/app-http-client", rev = "2837f847231f442e6dcd9de7b89c962bc59866a0" }
-app-layer-base = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/base/app-layer-base", rev = "2837f847231f442e6dcd9de7b89c962bc59866a0" }
-app-testing-base = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/base/app-testing-base", rev = "2837f847231f442e6dcd9de7b89c962bc59866a0" }
-app-tools = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "tools/app-tools", rev = "2837f847231f442e6dcd9de7b89c962bc59866a0" }
+app-mcp = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/transports/app-mcp", rev = "5b7f8879961a4168c6e7b963bf337e29fcf40168" }
+app-prebuilt-auth = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/prebuilt/app-prebuilt-auth", rev = "5b7f8879961a4168c6e7b963bf337e29fcf40168" }
+app-http-client = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/adapters/app-http-client", rev = "5b7f8879961a4168c6e7b963bf337e29fcf40168" }
+app-layer-base = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/base/app-layer-base", rev = "5b7f8879961a4168c6e7b963bf337e29fcf40168" }
+app-testing-base = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "packages/base/app-testing-base", rev = "5b7f8879961a4168c6e7b963bf337e29fcf40168" }
+app-tools = { git = "https://github.com/mjkimR/app-common.git", subdirectory = "tools/app-tools", rev = "5b7f8879961a4168c6e7b963bf337e29fcf40168" }
 
 [dependency-groups]
 dev = [

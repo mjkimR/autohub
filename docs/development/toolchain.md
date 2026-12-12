@@ -22,18 +22,19 @@ requirement. The explicit advisory dependency supports repository scripts.
 | `advisory:core`, `advisory:python` | Agent-facing diagnostics and the Python advisory library |
 | `app-common:all` | Existing backend/UI package guidance and architecture checks |
 | `command-design:core` | Conditional guidance for justfile recipes, CLI commands and MCP tools |
-| `maintenance:upkeep` | `drift-reconciliation` and `review-refactor` playbooks for bounded consistency and cleanup work |
+| `essential:subagents` | Automatically selected generic delegation roles for SDD and catalog skills |
 | `app-uiux-improve:core` | UI/UX improvement skill and the impeccable context link script |
 
 Catalog installation exposes optional bundles; only selected presets deploy.
-The catalog choices are limited to `command-design`, `maintenance:upkeep` and `app-uiux-improve:core`.
+The catalog choices are limited to `command-design:core` and `app-uiux-improve:core`.
 Keep `adaptive-dev` unselected while using SDD. `cli-tool` imposes a CLI-specific
 structure that does not fit the FastAPI application and independent SDK.
 Research, UI/design exploration and response-style entries remain unselected
-until requested. Weekly reporting and performance playbooks are outside the
-selected maintenance preset.
+until requested. Devkit 0.2.0 retired the `maintenance:upkeep` preset recorded in
+`ADR-sdd-development`. For consistency and cleanup reviews, invoke `/code-sweep`
+when available in your global skills.
 
-Inspect deployment with `uv run devkit list` and `uv run devkit status`.
+Inspect deployment with `uv run devkit status --bundles` and `uv run devkit status`.
 Selecting a playbook installs its procedure; run it only when the user invokes
 or confirms it. Use `uv run devkit add <bundle>:<preset>` for approved additions
 and review `.devkit/config.toml`, `.devkit/installation.json` and generated

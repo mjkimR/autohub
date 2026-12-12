@@ -7,7 +7,7 @@ schema = 1
 ## Managed scope: what devkit sync deploys, and for which agents.
 ## [presets] selects bundles: <bundle> = "<preset>", an array of presets, or "all"; `devkit add` and `devkit remove`
 ## edit it. A bundle that declares auto_select deploys its default preset without an entry; <bundle> = false opts it
-## out. `devkit list` shows every installed bundle, its presets and its selection.
+## out. `devkit status --bundles` shows every installed bundle, its presets and its selection.
 # agents = ["antigravity", "claude-code", "codex"]  # array of agent names; agents that skills and subagents are projected for; unset: every supported agent, also ones added later; []: none, the managed copies stay
 # guidance_block = true  # boolean; devkit sync manages the DEVKIT block of the root AGENTS.md
 
@@ -19,7 +19,6 @@ advisory = ["core", "python"]
 docs = "core"
 spec = "core"
 command-design = "core"
-maintenance = "upkeep"
 app-uiux-improve = "core"
 
 [development]

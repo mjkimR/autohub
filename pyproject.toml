@@ -1,17 +1,17 @@
 [tool.uv]
 # Review the app-common toolchain against the same immutable devkit release commit.
 override-dependencies = [
-    "devkit-agt @ git+https://github.com/mjkimR/devkit@86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#subdirectory=packages/devkit",
-    "devkit-dist @ git+https://github.com/mjkimR/devkit@86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#subdirectory=packages/devkit-dist",
-    "devkit-advisory @ git+https://github.com/mjkimR/devkit@86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3#subdirectory=packages/devkit-advisory",
+    "devkit-agt @ git+https://github.com/mjkimR/devkit@17d815e9802bff97506c66f22b3a27aeb8ff6aa2#subdirectory=packages/devkit-agt",
+    "devkit-dist @ git+https://github.com/mjkimR/devkit@17d815e9802bff97506c66f22b3a27aeb8ff6aa2#subdirectory=packages/devkit-dist",
+    "devkit-advisory @ git+https://github.com/mjkimR/devkit@17d815e9802bff97506c66f22b3a27aeb8ff6aa2#subdirectory=libs/devkit-advisory",
 ]
 
 [tool.uv.sources]
-devkit-dist = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-dist", rev = "86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
-devkit-agt = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit", rev = "86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
-devkit-advisory = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-advisory", rev = "86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
-devkit-spec = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-spec", rev = "86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
-devkit-catalog = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-catalog", rev = "86ec4b5dc919b3ff190ee1b191e12155a9ad2ff3" }
+devkit-dist = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-dist", rev = "17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
+devkit-agt = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-agt", rev = "17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
+devkit-advisory = { git = "https://github.com/mjkimR/devkit", subdirectory = "libs/devkit-advisory", rev = "17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
+devkit-spec = { git = "https://github.com/mjkimR/devkit", subdirectory = "packages/devkit-spec", rev = "17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
+devkit-catalog = { git = "https://github.com/mjkimR/devkit", subdirectory = "bundles/devkit-catalog", rev = "17d815e9802bff97506c66f22b3a27aeb8ff6aa2" }
 
 [tool.uv.workspace]
 members = ["modules/hub", "packages/sdk"]

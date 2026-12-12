@@ -1,4 +1,4 @@
-import { cleanup, render, screen, fireEvent } from '@testing-library/svelte';
+import { cleanup, render, screen, fireEvent, within } from '@testing-library/svelte';
 import { afterEach, expect, test, vi } from 'vitest';
 import NativeSddViewer from './documents/NativeSddViewer.svelte';
 import { sourceFor } from './documents/fixtures';
@@ -7,8 +7,10 @@ afterEach(cleanup);
 
 test.each([
 	'docs/roadmap/MS-delivery.md',
+	'docs/_archive/roadmap/MS-delivery.md',
 	'docs/roadmap/_archive/MS-delivery.md',
 	'docs/packages/sdk/roadmap/MS-delivery.md',
+	'docs/packages/sdk/_archive/roadmap/MS-delivery.md',
 	'docs/packages/sdk/roadmap/_archive/MS-delivery.md'
 ])('embedded progress opens selected-branch proposal members of %s', async (milestone) => {
 	const proposal = 'docs/proposals/PROP-feature/proposal.md';
@@ -27,7 +29,8 @@ test.each([
 	});
 	expect(await screen.findByText('plan-feature', { exact: false })).toBeTruthy();
 	await fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
-	const member = await screen.findByRole('button', { name: 'Active feature' });
+	const group = await screen.findByRole('region', { name: 'Delivery' });
+	const member = await within(group).findByRole('button', { name: 'Active feature' });
 	await fireEvent.click(member);
 	expect(selected).toHaveBeenCalledWith(proposal);
 	expect(source.tree).toHaveBeenCalledWith(

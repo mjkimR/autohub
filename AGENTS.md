@@ -71,11 +71,9 @@ See [README](README.md) and [documentation guide](docs/README.md) for scope.
 <!-- DEVKIT:START -->
 ## devkit
 
-- Installed: `advisory`, `app-common`, `app-uiux-improve`, `command-design`, `devkit`, `docs`, `harness`, `maintenance`, `spec`. Before using assets from the following bundles, run `uv run devkit get-context <bundle>` once per agent context and again after context loss: `advisory`, `command-design`, `devkit`, `docs`, `harness`, `spec`.
-- Never edit `.devkit/managed/` or projected agent files; change the source bundle or use `devkit override`.
+- Before using assets of `advisory`, `command-design`, `devkit`, `docs`, `harness`, `spec`, run `uv run devkit get-context <bundle>` once per agent context and again after context loss; other installed bundles need no load.
+- `devkit sync` manages this block: edit only outside its markers, and never edit `.devkit/managed/` or projected agent files; change the source bundle or use `devkit override`.
 - app-common packages: read the `app-common` skill before changing code that uses them; its architecture rules run in `devkit rules check`, and `devkit app guide list` lists the topics for this project.
 - Before document work, run `uv run devkit get-context docs`.
 - Read `uv run devkit config show`: under sdd, run `uv run devkit get-context spec` and start work with `/spec <intent>`; each new task intake runs its intake step first. For adaptive-dev, use its guidance and independent checks without SDD records.
-
-Managed by `devkit sync`; edit outside the markers only.
 <!-- DEVKIT:END -->

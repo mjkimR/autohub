@@ -29,9 +29,9 @@ LAYOUTS = (
         "devkit-dist": "packages/devkit-dist",
         "devkit-docs": "packages/devkit-docs",
         "devkit-spec": "packages/devkit-spec",
+        "devkit-essential": "bundles/devkit-essential",
     },
 )
-DEVELOPMENT_PACKAGES = set(LAYOUTS[0])
 
 
 class DevkitPinsError(AdvisoryError):
@@ -94,7 +94,7 @@ def check(root: Path) -> tuple[str, str]:
             )
     path = root / "uv.lock"
     packages = {p["name"]: p for p in tomllib.loads(path.read_text())["package"] if p["name"].startswith("devkit-")}
-    require(set(packages) == DEVELOPMENT_PACKAGES, "Review the devkit package inventory", path)
+    require(set(packages) == set(subdirectories), "Review the devkit package inventory", path)
     versions: dict[str, tuple[int, ...]] = {}
     for name, package in packages.items():
         parsed = urlsplit(package["source"].get("git", ""))

@@ -46,11 +46,13 @@ def set_lock_version(project, name, version):
 
 def test_selective_package_versions_share_the_release_series(project):
     _, release = check(project)
-    set_lock_version(project, "devkit-core", release.rsplit(".", 1)[0] + ".0")
-    assert check(project)[1] == release
+    series, patch = release.rsplit(".", 1)
+    next_release = f"{series}.{int(patch) + 1}"
+    set_lock_version(project, "devkit-agt", next_release)
+    assert check(project)[1] == next_release
 
 
-@pytest.mark.parametrize("drifted", ["0.0.0", "0.1.99", "0.2.0", "0.1.7rc1"])
+@pytest.mark.parametrize("drifted", ["0.0.0", "0.2.99", "0.3.0", "0.2.0rc1"])
 def test_transitive_package_version_cannot_drift(project, drifted):
     set_lock_version(project, "devkit-core", drifted)
     with pytest.raises(PinsError):
@@ -68,13 +70,19 @@ def test_catalog_git_pin_cannot_drift_independently(project):
         check(project)
 
 
-def test_missing_development_package_is_rejected(project):
+def remove_package(project, package):
     path = project / "uv.lock"
     text = path.read_text()
-    start = text.index('\nname = "devkit-catalog"\n')
+    start = text.index(f'\nname = "{package}"\n')
     end = text.index("\n[[package]]", start)
     package_start = text.rfind("\n[[package]]", 0, start)
-    path.write_text(text[:package_start] + text[end:])
+    remaining = text[:package_start] + text[end:]
+    path.write_text(remaining.replace(f'    {{ name = "{package}" }},\n', ""))
+
+
+@pytest.mark.parametrize("package", ["devkit-catalog", "devkit-essential"])
+def test_missing_development_package_is_rejected(project, package):
+    remove_package(project, package)
     with pytest.raises(PinsError, match="package inventory"):
         check(project)
 
@@ -87,30 +95,31 @@ def test_override_cannot_pin_a_different_toolchain(project):
         check(project)
 
 
-def move_to_layout(project, packages):
+def move_to_legacy_layout(project, packages):
     """Rewrite each package's subdirectory in every source, override and lock URL form."""
-    old, new = checker["LAYOUTS"]
+    legacy, current = checker["LAYOUTS"]
     for name in ("pyproject.toml", "uv.lock"):
         path = project / name
         text = path.read_text()
         for package in packages:
             for before, after in (
-                (old[package], new[package]),
-                (old[package].replace("/", "%2F"), new[package].replace("/", "%2F")),
+                (current[package], legacy[package]),
+                (current[package].replace("/", "%2F"), legacy[package].replace("/", "%2F")),
             ):
                 text = re.sub(rf'(subdirectory\s*=\s*"?){re.escape(before)}(?=[&#"\s])', rf"\g<1>{after}", text)
         path.write_text(text)
 
 
-def test_pins_after_the_workspace_layout_move_are_accepted(project):
-    move_to_layout(project, checker["LAYOUTS"][1])
-    assert "subdirectory=libs%2Fdevkit-core&" in (project / "uv.lock").read_text()
+def test_legacy_workspace_layout_is_still_accepted(project):
+    move_to_legacy_layout(project, checker["LAYOUTS"][0])
+    remove_package(project, "devkit-essential")
+    assert "subdirectory=packages%2Fdevkit-core&" in (project / "uv.lock").read_text()
     revision, version = check(project)
     assert len(revision) == 40 and version
 
 
 @pytest.mark.parametrize("moved", ["devkit-agt", "devkit-core"])
 def test_pins_cannot_mix_workspace_layouts(project, moved):
-    move_to_layout(project, [moved])
+    move_to_legacy_layout(project, [moved])
     with pytest.raises(PinsError):
         check(project)
